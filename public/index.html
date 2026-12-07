@@ -97,7 +97,7 @@ nav.main>div>a:hover,nav.main>a:hover{color:#fff}
 .ticks button{flex:1;max-width:120px;height:20px;background:none;border:0;padding:0;cursor:pointer;position:relative}
 .ticks button::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(243,241,236,.25)}
 .ticks button i{position:absolute;left:0;top:9px;height:2px;width:0;background:var(--cream)}
-.ticks button.on i{animation:tick 6.5s linear forwards}
+.ticks button.on i{animation:tick 5s linear forwards;animation-duration:inherit}
 @keyframes tick{to{width:100%}}
 
 section.band{padding:clamp(72px,9vw,128px) 0}
@@ -556,7 +556,7 @@ html{overflow-x:hidden}body{overflow-x:hidden;overflow-x:clip}.promo-band,.trade
 <section class="hero">
   <div class="frame">
     <div class="slides">
-      <video src="vid/bartender.mp4" poster="vid/bartender-poster.jpg" class="on" muted playsinline loop preload="auto" aria-label="A bartender pouring a draft beer at a harbourside bar" style="object-position:30% 50%"></video>
+      <video src="vid/bartender.mp4" poster="vid/bartender-poster.jpg" class="on" muted playsinline preload="auto" aria-label="A bartender pouring a draft beer at a harbourside bar" style="object-position:30% 50%"></video>
       <img src="img/g-concert.jpg" alt="A crowd waving rags and Bermuda flags at a night concert">
       <img src="img/g-waitress.jpg" alt="A waitress bringing beers and cocktails to a harbourside table">
     </div>
@@ -706,7 +706,8 @@ if(reduce){sp.classList.add('done')}else{document.body.classList.add('splashing'
 
 /* hero slides */
 const imgs=[...document.querySelectorAll('.slides>*')],ticks=[...document.querySelectorAll('.ticks button')];let cur=0,timer=0;
-function show(i){imgs[cur].classList.remove('on');ticks[cur].classList.remove('on');cur=i;imgs[cur].classList.add('on');if(imgs[cur].tagName==='VIDEO'){imgs[cur].currentTime=0;imgs[cur].play().catch(()=>{})}void ticks[cur].offsetWidth;ticks[cur].classList.add('on');clearTimeout(timer);if(!reduce)timer=setTimeout(()=>show((cur+1)%imgs.length),6500)}
+const vid=document.querySelector('.slides video');let D=5040;const setD=()=>{if(vid&&vid.duration&&isFinite(vid.duration))D=Math.round(vid.duration*1000)};if(vid){vid.addEventListener('loadedmetadata',setD);setD();vid.addEventListener('ended',()=>{if(imgs[cur]===vid&&!reduce)show((cur+1)%imgs.length)})}
+function show(i){imgs[cur].classList.remove('on');ticks[cur].classList.remove('on');cur=i;const el=imgs[cur];el.classList.add('on');ticks[cur].style.animationDuration=D+'ms';void ticks[cur].offsetWidth;ticks[cur].classList.add('on');clearTimeout(timer);if(el.tagName==='VIDEO'){el.currentTime=0;el.play().catch(()=>{if(!reduce)timer=setTimeout(()=>show((cur+1)%imgs.length),D)})}else if(!reduce)timer=setTimeout(()=>show((cur+1)%imgs.length),D)}
 ticks.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
 let heroStarted=false;function startHero(){if(heroStarted)return;heroStarted=true;show(0)}
 if(reduce)startHero();
