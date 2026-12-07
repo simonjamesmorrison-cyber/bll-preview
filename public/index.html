@@ -78,9 +78,9 @@ nav.main>div>a:hover,nav.main>a:hover{color:#fff}
 /* hero */
 .hero{padding:0}
 .frame{position:relative;border-radius:0;overflow:hidden;min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
-.slides,.slides img{position:absolute;inset:0;width:100%;height:100%}
-.slides img{object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 9s linear}
-.slides img.on{opacity:1;transform:scale(1)}
+.slides,.slides>*{position:absolute;inset:0;width:100%;height:100%}
+.slides>*{object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 9s linear}
+.slides>.on{opacity:1;transform:scale(1)}
 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,16,31,.35) 0%,rgba(0,16,31,.1) 35%,rgba(0,16,31,.88) 100%),linear-gradient(90deg,rgba(0,16,31,.6),transparent 60%);z-index:0}
 .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;width:min(1440px,100%);margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,20px) clamp(56px,7vw,96px)}
 .hero h1{font-size:clamp(52px,8.6vw,128px);font-weight:600;line-height:.92}
@@ -209,7 +209,7 @@ a:hover>.slit,a.slit:hover{--cx:72px}
 /* ---- v4: calmer, more corporate ---- */
 h2{font-size:clamp(36px,4.2vw,58px)}
 .hero h1{font-size:clamp(48px,7vw,104px);line-height:.92}
-.slides img{transform:scale(1.03);transition:opacity 1.6s ease,transform 12s linear}
+.slides>*{transform:scale(1.03);transition:opacity 1.6s ease,transform 12s linear}
 .rv{transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
 
 /* heritage callout */
@@ -477,6 +477,7 @@ body.menu-open .mn-foot{opacity:1}
 .mo{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .mo.in{opacity:1;transform:none}
 .cell.mo{transform:translateY(14px) scale(.97)}.cell.mo.in{transform:none}
+@media(max-width:1000px){.trade::before{background:linear-gradient(0deg,rgba(0,16,31,.97) 0%,rgba(0,16,31,.9) 60%,rgba(0,16,31,.55) 85%,rgba(0,16,31,.6) 100%)}}
 html{overflow-x:hidden}body{overflow-x:hidden;overflow-x:clip}.promo-band,.trade,.shop .retail{overflow:hidden}
 .pb-img,.tr-img,.shop .retail img{transform:scale(calc(1 + var(--c,0)*.14));transform-origin:50% 40%;will-change:transform}
 @media(prefers-reduced-motion:reduce){.mo{opacity:1;transform:none}}
@@ -489,10 +490,10 @@ html{overflow-x:hidden}body{overflow-x:hidden;overflow-x:clip}.promo-band,.trade
  .mega{display:none}
  .hero-in,.explorer,.story{grid-template-columns:1fr}.stack{justify-self:start}
  .promos{grid-template-columns:1fr 1fr}.ft{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.doors,.promos{grid-template-columns:1fr}.frame{min-height:88vh}.stack{display:none}
+@media(max-width:640px){.doors,.promos{grid-template-columns:1fr}.frame{min-height:100vh;min-height:100svh}.stack{display:none}
  .ex-pic{min-height:380px}.door{min-height:460px}.facts{grid-template-columns:1fr 1fr 1fr}
  .brand img:last-child{width:100px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.slides img{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.slides>*{transform:none}}
 </style>
 </head>
 <body>
@@ -555,8 +556,8 @@ html{overflow-x:hidden}body{overflow-x:hidden;overflow-x:clip}.promo-band,.trade
 <section class="hero">
   <div class="frame">
     <div class="slides">
-      <img src="img/g-concert.jpg" alt="A crowd waving rags and Bermuda flags at a night concert" class="on">
-      <img src="img/g-bartender.jpg" alt="A bartender pouring a draft beer at a harbourside bar" style="object-position:20% 50%">
+      <video src="vid/bartender.mp4" poster="vid/bartender-poster.jpg" class="on" muted playsinline loop preload="auto" aria-label="A bartender pouring a draft beer at a harbourside bar" style="object-position:30% 50%"></video>
+      <img src="img/g-concert.jpg" alt="A crowd waving rags and Bermuda flags at a night concert">
       <img src="img/g-waitress.jpg" alt="A waitress bringing beers and cocktails to a harbourside table">
     </div>
     <div class="hero-in">
@@ -633,7 +634,7 @@ html{overflow-x:hidden}body{overflow-x:hidden;overflow-x:clip}.promo-band,.trade
 
 <section class="band shop">
   <div class="wrap">
-    <div class="retail slit rv"><img src="img/wine.jpg" alt="Wine glasses on a dark table">
+    <div class="retail slit rv"><img src="img/g-wine.jpg" alt="Red wine poured at a sunset dinner on a Bermuda terrace" style="object-position:70% 40%">
       <div><h2>Discovery Wines &amp; Spirits</h2><p>Our retail stores and online shop, with over 650 wines, craft spirits and beers, and free delivery on orders over $150.</p><a class="btn solid" href="https://discoverywines.bm">Shop Discovery</a></div>
     </div>
   </div>
@@ -704,8 +705,8 @@ document.getElementById('skip').addEventListener('click',e=>{e.stopPropagation()
 if(reduce){sp.classList.add('done')}else{document.body.classList.add('splashing');(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{centreMark();t0=performance.now();raf=requestAnimationFrame(frame)})}
 
 /* hero slides */
-const imgs=[...document.querySelectorAll('.slides img')],ticks=[...document.querySelectorAll('.ticks button')];let cur=0,timer=0;
-function show(i){imgs[cur].classList.remove('on');ticks[cur].classList.remove('on');cur=i;imgs[cur].classList.add('on');void ticks[cur].offsetWidth;ticks[cur].classList.add('on');clearTimeout(timer);if(!reduce)timer=setTimeout(()=>show((cur+1)%imgs.length),6500)}
+const imgs=[...document.querySelectorAll('.slides>*')],ticks=[...document.querySelectorAll('.ticks button')];let cur=0,timer=0;
+function show(i){imgs[cur].classList.remove('on');ticks[cur].classList.remove('on');cur=i;imgs[cur].classList.add('on');if(imgs[cur].tagName==='VIDEO'){imgs[cur].currentTime=0;imgs[cur].play().catch(()=>{})}void ticks[cur].offsetWidth;ticks[cur].classList.add('on');clearTimeout(timer);if(!reduce)timer=setTimeout(()=>show((cur+1)%imgs.length),6500)}
 ticks.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
 let heroStarted=false;function startHero(){if(heroStarted)return;heroStarted=true;show(0)}
 if(reduce)startHero();
@@ -714,7 +715,7 @@ if(reduce)startHero();
 const cats=[
  {k:"Spirits",img:"img/g-waitress.jpg",t:"Spirits",d:"Rum, vodka, gin, tequila, whisky and liqueur for every bar menu on the island.",b:[["bacardi","Bacardi","Rum"],["greygoose","Grey Goose","Vodka"],["johnniewalker","Johnnie Walker","Scotch whisky"],["tanqueray","Tanqueray","Gin"],["casamigos","Casamigos","Tequila"],["baileys","Baileys","Cream liqueur"]]},
  {k:"Beer",img:"img/g-festival.jpg",t:"Beer",d:"Island favourites, kept cold from our warehouse to your taps and coolers.",b:[["heineken","Heineken","Lager"],["carlsberg","Carlsberg","Pilsner and Elephant"],["moretti","Birra Moretti","Italian lager"],["amstel","Amstel","Lager"]]},
- {k:"Wine",img:"img/wine.jpg",t:"Wine",d:"From everyday pours to cellar picks, from two of the world's great wine houses.",b:[["","E&J Gallo","California"],["treasury","Treasury Wine Estates","Australia"]]},
+ {k:"Wine",img:"img/g-wine.jpg",t:"Wine",d:"From everyday pours to cellar picks, from two of the world's great wine houses.",b:[["","E&J Gallo","California"],["treasury","Treasury Wine Estates","Australia"]]},
  {k:"Water",img:"img/ice.jpg",t:"Water",d:"Premium water to round out every order.",b:[["icelandic","Icelandic Glacial","Spring water"]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
