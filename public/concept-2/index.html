@@ -34,7 +34,7 @@ p{margin:0}
 /* splash (from concept 1) */
 /* splash */
 #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
-#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 80% at 50% 30%,#06284f 0%,var(--navy) 50%,var(--deep) 100%);transition:opacity .9s ease}
+#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 46%,rgba(0,43,92,.55) 0%,rgba(0,27,57,.25) 45%,rgba(0,27,57,0) 75%),#0d0e11;transition:opacity .9s ease}
 #splash.fly::before{opacity:0}
 #splash.fly #skip{opacity:0}
 #splash.done{display:none}
@@ -237,7 +237,7 @@ footer .in{max-width:1320px;margin:0 auto}
 @media(max-width:900px){
  .rail{display:none}
  .hero-in{flex-direction:column;align-items:flex-start;padding-left:var(--gx)}
- .badge{position:absolute;right:calc(var(--gx) - 10px);top:clamp(112px,19svh,170px);width:150px}
+ .badge{position:absolute;right:calc(var(--gx) - 10px);top:clamp(140px,24svh,200px);width:150px}
  @media(max-height:700px){.badge{width:122px}}
  .range,.since,.trade,footer{padding-left:var(--gx)}
  .range .in,.since .in{grid-template-columns:1fr}
@@ -249,7 +249,7 @@ footer .in{max-width:1320px;margin:0 auto}
  .since .ph{max-width:420px}.yr{right:12px;width:100px;height:100px;font-size:28px}
 }
 @media(max-width:560px){
- .hero h1 span{color:var(--mint);-webkit-text-stroke:0}
+ .hero h1 span{-webkit-text-stroke:1.5px var(--cream)}
  .icons{grid-template-columns:repeat(2,minmax(0,1fr))}
  .order{width:64px;height:64px;font-size:11px;bottom:20px}
  .track img,.track .wm{width:140px;height:70px;margin:0 20px}
