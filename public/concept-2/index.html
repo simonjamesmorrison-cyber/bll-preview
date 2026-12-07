@@ -237,7 +237,8 @@ footer .in{max-width:1320px;margin:0 auto}
 @media(max-width:900px){
  .rail{display:none}
  .hero-in{flex-direction:column;align-items:flex-start;padding-left:var(--gx)}
- .badge{position:absolute;right:calc(var(--gx) - 10px);top:96px;width:150px}
+ .badge{position:absolute;right:calc(var(--gx) - 10px);top:clamp(112px,19svh,170px);width:150px}
+ @media(max-height:700px){.badge{width:122px}}
  .range,.since,.trade,footer{padding-left:var(--gx)}
  .range .in,.since .in{grid-template-columns:1fr}
  .st-in{padding-left:var(--gx)}.tiles{grid-template-columns:1fr 1fr;row-gap:36px}.t4{grid-column:1/-1}.ticker{bottom:auto;top:52%}
