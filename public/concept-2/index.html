@@ -127,12 +127,12 @@ body.menu-open #mnav a.big{opacity:1;transform:none}
 .tile span{font-size:14px;max-width:22ch;color:#6b737d}
 .t4{align-self:end;border:0;padding:0 0 4px;flex-direction:row;align-items:center;gap:12px;font:700 20px/1 "Saira Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2b3440;white-space:nowrap}
 .t4 span{font-size:inherit;color:inherit;max-width:none}.t4 svg{width:22px;height:22px;transition:transform .3s}.t4:hover{color:#3f9e8b}.t4:hover svg{transform:translateX(6px)}
-.ticker{position:absolute;left:0;right:0;bottom:clamp(30px,6vw,90px);z-index:0;overflow:hidden;pointer-events:none;
+.ticker{position:absolute;left:0;right:0;bottom:-3vw;z-index:0;overflow:hidden;pointer-events:none;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 .tk{display:flex;align-items:center;width:max-content;animation:slide 60s linear infinite}
-.tk span{font:800 clamp(150px,21vw,340px)/.9 "Saira Condensed",sans-serif;text-transform:uppercase;padding:0 .25em;color:rgba(43,52,64,.045)}
+.tk span{font:800 clamp(240px,36vw,600px)/.86 "Saira Condensed",sans-serif;text-transform:uppercase;padding:0 .25em;color:rgba(43,52,64,.045)}
 .tk span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.5px rgba(43,52,64,.08)}
-.tk i{width:.5em;height:.5em;font-size:clamp(60px,8vw,130px);background:rgba(98,190,172,.14);flex:none}
+.tk i{display:none;width:.5em;height:.5em;font-size:clamp(90px,13vw,220px);background:rgba(98,190,172,.14);flex:none}
 
 /* alternating 50/50 splits */
 .split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh}
@@ -144,9 +144,8 @@ body.menu-open #mnav a.big{opacity:1;transform:none}
 .split h2{font-size:clamp(72px,9vw,150px);line-height:.84}
 .sp-txt>p:not(.cap){font-size:17px;max-width:440px;margin:26px 0 30px;color:#c9d0da}
 .split.cream .sp-txt>p:not(.cap){color:#4a525c}
-.blogos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);width:100%;max-width:480px;margin-bottom:34px}
-.blogos>*{background:var(--navy);aspect-ratio:2/1;display:grid;place-items:center;padding:10px}
-.split.ink .blogos>*{background:var(--ink)}
+.blogos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 34px;width:100%;max-width:460px;margin-bottom:38px}
+.blogos>*{aspect-ratio:2/1;display:grid;place-items:center}
 .blogos.four{grid-template-columns:repeat(4,minmax(0,1fr))}.blogos img{width:100%;height:100%;object-fit:contain;opacity:.9}
 .blogos .wm{font:700 22px "Saira Condensed",sans-serif;text-transform:uppercase;opacity:.9}
 .draws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:480px;border-top:1.5px solid var(--ink);margin-bottom:34px}
@@ -162,9 +161,9 @@ body.menu-open #mnav a.big{opacity:1;transform:none}
 .range .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
 .range h2{font-size:clamp(56px,7.4vw,118px)}
 .range p{font-size:17px;color:#4a525c;max-width:440px;margin:24px 0 32px}
-.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.icons a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:1;background:#fff;border:1.5px solid rgba(6,11,18,.08);font:700 18px/1 "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;transition:background .25s,color .25s,transform .25s}
-.icons a:hover{background:var(--ink);color:var(--cream);transform:translateY(-4px)}
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) 12px}
+.icons a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8px 0;font:700 18px/1 "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;transition:background .25s,color .25s,transform .25s}
+.icons a:hover{color:#3f9e8b;transform:translateY(-4px)}
 .icons svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* logo strip (Wayout press strip) */
@@ -240,8 +239,9 @@ footer .in{max-width:1320px;margin:0 auto}
  .badge{position:absolute;right:calc(var(--gx) - 10px);top:clamp(140px,24svh,200px);width:150px}
  @media(max-height:700px){.badge{width:122px}}
  .range,.since,.trade,footer{padding-left:var(--gx)}
+ .fnav{justify-content:flex-start;gap:14px 26px}
  .range .in,.since .in{grid-template-columns:1fr}
- .st-in{padding-left:var(--gx)}.tiles{grid-template-columns:1fr 1fr;row-gap:36px}.t4{grid-column:1/-1}.ticker{bottom:auto;top:52%}
+ .st-in{padding-left:var(--gx)}.tiles{grid-template-columns:1fr 1fr;row-gap:36px}.t4{grid-column:1/-1}.ticker{bottom:-10px}.tk span{font-size:62vw}.tk i{font-size:22vw}
  .split{grid-template-columns:1fr;min-height:0}.split .sp-img{order:1!important;min-height:0;aspect-ratio:4/3.4}.split .sp-txt{order:2!important;padding:56px var(--gx) 72px!important}
  .fbox{grid-template-columns:1fr;row-gap:44px}
  .hd-r .pill{display:none}
@@ -382,14 +382,14 @@ footer .in{max-width:1320px;margin:0 auto}
 </section>
 
 <section class="logos" id="brands">
-  <div class="ttl"><h2 class="two mo">Brands we<span>pour</span></h2></div>
+  <div class="ttl"><h2 class="two mo">Brands<span>we pour</span></h2></div>
   <div class="track" id="track"></div>
 </section>
 
 <section class="trade" id="trade">
   <img src="img/g-bartender.jpg" alt="A bartender pouring a draft beer at a harbourside bar" style="object-position:30% 40%">
   <div class="in">
-    <h2 class="two mo">Pour with<span>us.</span></h2>
+    <h2 class="two mo">Pour<span>with us.</span></h2>
     <div class="row mo" style="--d:.12s">
       <p>For bars, hotels, restaurants and shops: the full range online, your own sales rep and island-wide delivery. Brand owners, we'd love to hear from you too.</p>
       <a class="pill mint" href="#contact">Open a trade account</a>
