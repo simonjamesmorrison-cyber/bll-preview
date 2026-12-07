@@ -40,7 +40,7 @@ p{margin:0}
 #splash.fly #skip{opacity:0}
 #splash.done{display:none}
 .sp-in{--mw:clamp(72px,13vw,170px);position:relative;display:flex;align-items:center;gap:calc(var(--mw)*12/38);will-change:transform}
-.sp-in.slide{transition:transform 1s cubic-bezier(.65,0,.25,1)}
+.sp-in.slide{transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
 .sp-in.fly{transition:transform 1.05s cubic-bezier(.7,0,.2,1)}
 #mark{width:var(--mw);height:auto;overflow:visible;flex:none}
 #spWord{width:calc(var(--mw)*118/38);flex:none;clip-path:inset(0 100% 0 0);transform:translateX(-14px);transition:clip-path 1s cubic-bezier(.65,0,.25,1),transform 1s cubic-bezier(.65,0,.25,1)}
@@ -682,12 +682,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* splash: every load (pitch). BL box fills, slides left to reveal the wordmark, then flies into the header */
 const sp=document.getElementById('splash'),spIn=sp.querySelector('.sp-in');
 const lp=document.getElementById('liqPath'),bk=document.getElementById('back'),bub=document.getElementById('bubbles'),word=document.getElementById('spWord'),mk=document.getElementById('mark');
-let raf=0,bubs=[],t0=0,stage=0,ended=false;const dur=2200;
+let raf=0,bubs=[],t0=0,stage=0,ended=false;const dur=3600;
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const wave=(lv,a,ph,f)=>{let d=`M-20 1040 L-20 ${lv}`;for(let x=-20;x<=1040;x+=20)d+=` L${x} ${(lv+Math.sin(x/1000*Math.PI*2*f+ph)*a).toFixed(1)}`;return d+' L1040 1040 Z'};
 function endSplash(){if(ended)return;ended=true;cancelAnimationFrame(raf);sp.classList.add('done');document.body.classList.remove('splashing');startHero()}
-function centreMark(){spIn.classList.remove('slide','fly');spIn.style.transform='';const w=spIn.getBoundingClientRect().width,m=mk.getBoundingClientRect().width;spIn.style.transform=`translateX(${(w-m)/2}px)`}
-function reveal(){spIn.classList.add('slide');spIn.style.transform='translateX(0)';word.classList.add('on')}
+function centreMark(){spIn.classList.remove('slide','fly');spIn.style.transform='';const w=spIn.getBoundingClientRect().width,m=mk.getBoundingClientRect().width,S=innerWidth<1000?Math.max(1,Math.min(innerWidth*.5,240)/m):1;spIn.style.transformOrigin=`${m/2}px 50%`;spIn.style.transform=`translateX(${(w-m)/2}px) scale(${S})`}
+function reveal(){spIn.classList.add('slide');spIn.style.transform='translateX(0) scale(1)';word.classList.add('on')}
 function fly(){const hb=document.querySelector('header .brand');if(!hb){endSplash();return}
  spIn.classList.remove('slide');spIn.style.transform='none';const r=spIn.getBoundingClientRect(),t=hb.getBoundingClientRect(),k=t.width/r.width;
  spIn.style.transformOrigin='0 0';void spIn.offsetWidth;spIn.classList.add('fly');
@@ -698,7 +698,7 @@ function frame(now){const el=now-t0,e=Math.min(1,el/dur),k=ease(e),lv=1020-1090*
  if(e<1&&Math.random()<.6)bubs.push({x:60+Math.random()*880,y:1000,r:5+Math.random()*9,v:2+Math.random()*3.5});
  bubs=bubs.filter(b=>(b.y-=b.v)>lv+12);bub.innerHTML=bubs.map(b=>`<circle cx="${b.x.toFixed(0)}" cy="${b.y.toFixed(0)}" r="${b.r.toFixed(1)}"/>`).join('');
  if(stage===0&&el>dur+250){stage=1;reveal()}
- if(stage===1&&el>dur+1650){stage=2;fly()}
+ if(stage===1&&el>dur+1850){stage=2;fly()}
  if(!ended)raf=requestAnimationFrame(frame)}
 function skip(){if(ended)return;if(stage<2){stage=2;lp.setAttribute('d',wave(-80,0,0,1));bk.setAttribute('d',wave(-96,0,0,1));bub.innerHTML='';word.classList.add('on');spIn.classList.remove('slide');spIn.style.transform='none';fly()}}
 document.getElementById('skip').addEventListener('click',e=>{e.stopPropagation();skip()});sp.addEventListener('click',skip);
