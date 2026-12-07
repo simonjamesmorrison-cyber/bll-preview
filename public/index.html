@@ -383,7 +383,7 @@ header{background:transparent;backdrop-filter:none;border-bottom:0;margin-bottom
 header::before{content:"";position:absolute;inset:0 0 -48px 0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;
  background:linear-gradient(180deg,rgba(0,16,31,.9) 0%,rgba(0,16,31,.6) 55%,rgba(0,16,31,0) 100%);
  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
-@supports (-webkit-touch-callout:none){header::before{-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;inset:0 0 -80px 0;background:linear-gradient(180deg,rgba(0,16,31,.92) 0%,rgba(0,16,31,.78) 35%,rgba(0,16,31,.45) 62%,rgba(0,16,31,.15) 84%,rgba(0,16,31,0) 100%)}}
+@supports (-webkit-touch-callout:none){header::before{-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;inset:0 0 -80px 0;background:linear-gradient(180deg,rgba(0,16,31,.92) 0%,rgba(0,16,31,.7) 40%,rgba(0,16,31,.3) 70%,rgba(0,16,31,0) 100%)}header:not(.scrolled):not(.open)::before{opacity:0!important}.hero .frame::before{content:"";position:absolute;left:0;right:0;top:0;height:200px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,16,31,.85) 0%,rgba(0,16,31,.55) 40%,rgba(0,16,31,.2) 75%,rgba(0,16,31,0) 100%)}}
 header::before{opacity:.85}
 header.scrolled::before,header.open::before{opacity:1}
 main>section{min-height:100vh}
