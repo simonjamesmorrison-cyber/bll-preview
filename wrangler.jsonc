@@ -1,0 +1,6 @@
+{
+  "name": "bll-preview",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "bl.cahowstudio.com", "custom_domain": true }]
+}
