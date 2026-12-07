@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burrows Lightbourn concept 2</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+CONCEPT 2. VOICE: loud and warm, a drinks company that loves a pour. fz getränke's bold badges and two-tone caps,
+Wayout's cinematic full-screen video, vertical wordmark rail and big quiet statements.
+PICTURE: a looping pour-and-cheers hero, full-bleed photo bands each with a mint BL-box badge, a cream statement band.
+COLOUR and TYPE: deep navy and near-black, mint #62BEAC badges, cream statement band; Saira Condensed caps, Inter text.
+*/
+:root{--navy:#001B39;--deep:#00101f;--ink:#060b12;--mint:#62BEAC;--cream:#f3f1ec;--mute:#a9b3c2;--grey:#7d8794;--line:rgba(243,241,236,.14);--gx:max(5vw,20px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Saira Condensed",Inter,sans-serif;font-weight:700;text-transform:uppercase;line-height:.9;margin:0;letter-spacing:0}
+p{margin:0}
+.two{color:var(--cream)}.two span{display:block;color:var(--grey)}
+.two.on-light{color:var(--ink)}.two.on-light span{color:#9aa1aa}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:700 15px/1 "Saira Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s;cursor:pointer}
+.pill.mint{background:var(--mint);color:var(--ink)}.pill.mint:hover{background:#82d3c3}
+.pill.line{border-color:rgba(243,241,236,.7);color:var(--cream)}.pill.line:hover{background:var(--cream);color:var(--ink)}
+.pill.dark{background:var(--ink);color:var(--cream)}.pill.dark:hover{background:var(--navy)}
+.pill:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* splash (from concept 1) */
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
+#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(110% 80% at 50% 30%,#06284f 0%,var(--navy) 50%,var(--deep) 100%);transition:opacity .9s ease}
+#splash.fly::before{opacity:0}
+#splash.fly #skip{opacity:0}
+#splash.done{display:none}
+.sp-in{--mw:clamp(72px,13vw,170px);position:relative;display:flex;align-items:center;gap:calc(var(--mw)*12/38);will-change:transform}
+.sp-in.slide{transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
+.sp-in.fly{transition:transform 1.05s cubic-bezier(.7,0,.2,1)}
+#mark{width:var(--mw);height:auto;overflow:visible;flex:none}
+#spWord{width:calc(var(--mw)*118/38);flex:none;clip-path:inset(0 100% 0 0);transform:translateX(-14px);transition:clip-path 1s cubic-bezier(.65,0,.25,1),transform 1s cubic-bezier(.65,0,.25,1)}
+#spWord.on{clip-path:inset(0 0 0 0);transform:none}
+body.splashing header .brand{opacity:0}
+header .brand{transition:opacity .2s}
+#skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);background:none;border:0;color:var(--mute);font:500 13px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 16px}
+
+/* spec + announcement */
+.spec{background:var(--mint);color:var(--navy);font-size:13px;text-align:center;padding:7px 16px;font-weight:500}
+.announce{border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);text-align:center;padding:9px 16px}
+.announce a{color:var(--cream);border-bottom:1px solid var(--mint)}
+
+
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gx);pointer-events:none}
+header>*{pointer-events:auto}
+header::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(180deg,rgba(6,11,18,.75),rgba(6,11,18,0));opacity:0;transition:opacity .4s;pointer-events:none}
+header.scrolled::before{opacity:1}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img:first-child{width:44px;height:44px}.brand img:last-child{width:136px;height:auto}
+.hd-r{display:flex;align-items:center;gap:14px}
+.round{width:52px;height:52px;border-radius:50%;background:var(--mint);border:0;display:grid;place-items:center;cursor:pointer;transition:transform .3s}
+.round:hover{transform:scale(1.06)}
+.round i{display:block;width:20px;height:2px;background:var(--ink);transition:transform .35s}
+.round i+i{margin-top:5px}
+#menuBtn{display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.menu-open #menuBtn i:first-child{transform:translateY(3.5px) rotate(45deg)}
+body.menu-open #menuBtn i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.hd-r .pill{min-height:44px;padding:0 20px;font-size:14px}
+
+/* vertical wordmark rail (Wayout) */
+.rail{position:fixed;left:calc(var(--gx)/2 - 7px);top:50%;transform:translateY(-50%);z-index:40;writing-mode:vertical-rl;font:700 13px/1 "Saira Condensed",sans-serif;letter-spacing:.42em;color:rgba(243,241,236,.55);mix-blend-mode:difference;pointer-events:none}
+
+/* menu overlay */
+#mnav{position:fixed;inset:0;z-index:45;background:rgba(0,16,31,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column;justify-content:center;padding:120px var(--gx) 48px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+body.menu-open #mnav{opacity:1;visibility:visible}
+#mnav a.big{font:700 clamp(48px,9vw,112px)/.95 "Saira Condensed",sans-serif;text-transform:uppercase;color:var(--cream);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s,color .2s;width:fit-content}
+#mnav a.big:hover{color:var(--mint)}
+body.menu-open #mnav a.big{opacity:1;transform:none}
+#mnav a.big:nth-child(2){transition-delay:.05s}#mnav a.big:nth-child(3){transition-delay:.1s}#mnav a.big:nth-child(4){transition-delay:.15s}#mnav a.big:nth-child(5){transition-delay:.2s}
+#mnav .meta{margin-top:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14px;padding-top:40px}
+
+/* floating order button (fz cart) */
+.order{position:fixed;right:var(--gx);bottom:28px;z-index:40;width:76px;height:76px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;text-align:center;font:800 13px/1 "Saira Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s}
+.order:hover{transform:scale(1.07) rotate(-6deg)}
+.order span{display:flex;flex-direction:column;align-items:center;gap:4px}.order svg{width:22px;height:22px;display:block}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.hv{position:absolute;inset:0;z-index:-2}
+.hv>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.hv>.on{opacity:1}
+.hv>img{transform:scale(1);transition:opacity 1.4s ease,transform 0s 1.5s}
+.hv>img.on{transform:scale(1.1);transition:opacity 1.4s ease,transform 7s cubic-bezier(.3,0,.7,1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,11,18,.55) 0%,rgba(6,11,18,.05) 30%,rgba(6,11,18,.25) 60%,rgba(6,11,18,.85) 100%)}
+.hero-in{padding:0 var(--gx) clamp(40px,7vh,80px) calc(var(--gx) + 12px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.hero h1{font-size:clamp(64px,12.5vw,210px);line-height:.84;font-weight:800}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--cream)}
+.hero .sub{display:flex;gap:28px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.hero .sub p{max-width:380px;color:#dfe4ea;font-size:17px;font-weight:300}
+.badge{position:relative;width:clamp(220px,19vw,290px);aspect-ratio:1;flex:none;display:grid;place-items:center;margin-bottom:10px}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite;pointer-events:none}
+.badge svg.ring text{font:700 11px "Saira Condensed",sans-serif;letter-spacing:.2em;fill:var(--cream);text-transform:uppercase}
+.box-stage{position:absolute;inset:15%;cursor:grab;touch-action:pan-y}.box-stage:active{cursor:grabbing}.box-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}.box-stage>img{position:absolute;inset:22%;width:56%;height:56%}.box-stage.live>img{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:rgba(243,241,236,.25);overflow:hidden}
+.scroll::after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:var(--cream);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{to{top:46px}}
+
+/* who we are: open statement, stats, faint ticker scrolling behind */
+.statement{position:relative;background:var(--cream);color:#2b3440;padding:clamp(90px,12vw,170px) 0 clamp(90px,11vw,160px);overflow:hidden;isolation:isolate}
+.st-in{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 var(--gx) 0 calc(var(--gx) + 12px);box-sizing:content-box}
+.statement .lab{font:700 13px/1 "Saira Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8a919a;margin-bottom:26px}
+.mega{font:700 clamp(40px,5.6vw,92px)/.98 "Saira Condensed",sans-serif;text-transform:uppercase;max-width:15.5em;color:#2b3440}
+.mega em{font-style:normal;color:#b3b8be}
+.chip{display:inline-block;width:1.7em;height:.78em;border-radius:999px;overflow:hidden;vertical-align:-.04em;margin:0 .06em;transform:scale(.4);opacity:0;transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .5s}
+.mega.vis .chip{transform:none;opacity:1}.mega.vis .chip:nth-of-type(2){transition-delay:.15s}.mega.vis .chip:nth-of-type(3){transition-delay:.3s}
+.chip img{width:100%;height:100%;object-fit:cover}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(64px,8vw,120px)}
+.tile{display:flex;flex-direction:column;gap:12px}
+.tile b{font:700 clamp(56px,6vw,96px)/.85 "Saira Condensed",sans-serif;color:#2b3440}
+.t2 b{color:#3f9e8b}
+.tile span{font-size:14px;max-width:22ch;color:#6b737d}
+.t4{align-self:end;border:0;padding:0 0 4px;flex-direction:row;align-items:center;gap:12px;font:700 20px/1 "Saira Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2b3440;white-space:nowrap}
+.t4 span{font-size:inherit;color:inherit;max-width:none}.t4 svg{width:22px;height:22px;transition:transform .3s}.t4:hover{color:#3f9e8b}.t4:hover svg{transform:translateX(6px)}
+.ticker{position:absolute;left:0;right:0;bottom:clamp(30px,6vw,90px);z-index:0;overflow:hidden;pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.tk{display:flex;align-items:center;width:max-content;animation:slide 60s linear infinite}
+.tk span{font:800 clamp(150px,21vw,340px)/.9 "Saira Condensed",sans-serif;text-transform:uppercase;padding:0 .25em;color:rgba(43,52,64,.045)}
+.tk span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.5px rgba(43,52,64,.08)}
+.tk i{width:.5em;height:.5em;font-size:clamp(60px,8vw,130px);background:rgba(98,190,172,.14);flex:none}
+
+/* alternating 50/50 splits */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;min-height:100svh}
+.split.navy{background:var(--navy)}.split.ink{background:var(--ink)}.split.cream{background:var(--cream);color:var(--ink)}
+.sp-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(80px,9vw,140px) clamp(32px,6vw,110px) clamp(80px,9vw,140px) calc(var(--gx) + 12px)}
+.split.flip .sp-txt{order:2;padding-left:clamp(32px,6vw,110px);padding-right:var(--gx)}
+.split .cap{font:700 13px/1 "Saira Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mint);margin-bottom:22px}
+.split.cream .cap{color:#2f8f7d}
+.split h2{font-size:clamp(72px,9vw,150px);line-height:.84}
+.sp-txt>p:not(.cap){font-size:17px;max-width:440px;margin:26px 0 30px;color:#c9d0da}
+.split.cream .sp-txt>p:not(.cap){color:#4a525c}
+.blogos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);width:100%;max-width:480px;margin-bottom:34px}
+.blogos>*{background:var(--navy);aspect-ratio:2/1;display:grid;place-items:center;padding:10px}
+.split.ink .blogos>*{background:var(--ink)}
+.blogos.four{grid-template-columns:repeat(4,minmax(0,1fr))}.blogos img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.blogos .wm{font:700 22px "Saira Condensed",sans-serif;text-transform:uppercase;opacity:.9}
+.draws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:480px;border-top:1.5px solid var(--ink);margin-bottom:34px}
+.draws div{padding:16px 14px 0 0;display:flex;flex-direction:column;gap:2px}
+.draws b{font:800 clamp(30px,2.8vw,42px)/1 "Saira Condensed",sans-serif;text-transform:uppercase}
+.draws span{font-size:13px;color:#4a525c}
+.sp-img{position:relative;overflow:hidden;min-height:60vh}
+.sp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - var(--p,0)*.14))}
+.split.flip .sp-img{order:1}
+
+/* range grid (fz icon grid) */
+.range{background:var(--cream);color:var(--ink);padding:clamp(80px,11vw,150px) var(--gx) clamp(80px,10vw,140px) calc(var(--gx) + 12px)}
+.range .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.range h2{font-size:clamp(56px,7.4vw,118px)}
+.range p{font-size:17px;color:#4a525c;max-width:440px;margin:24px 0 32px}
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.icons a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:1;background:#fff;border:1.5px solid rgba(6,11,18,.08);font:700 18px/1 "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;transition:background .25s,color .25s,transform .25s}
+.icons a:hover{background:var(--ink);color:var(--cream);transform:translateY(-4px)}
+.icons svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* logo strip (Wayout press strip) */
+.logos{background:var(--ink);padding:clamp(70px,9vw,120px) 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.logos .ttl{padding:0 var(--gx) 0 calc(var(--gx) + 12px)}.logos h2{font-size:clamp(40px,5vw,72px);max-width:1320px;margin:0 auto 50px}@media(max-width:900px){.logos .ttl{padding-left:var(--gx)}}
+.track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.logos:hover .track{animation-play-state:paused}
+.track img{width:200px;height:100px;object-fit:contain;margin:0 34px;opacity:.85}
+.track .wm{width:200px;height:100px;margin:0 34px;display:grid;place-items:center;font:700 26px "Saira Condensed",sans-serif;text-transform:uppercase;opacity:.85}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* heritage */
+.since{position:relative;background:var(--deep);padding:clamp(90px,12vw,170px) var(--gx) clamp(90px,12vw,170px) calc(var(--gx) + 12px);overflow:hidden}
+.ghost{position:absolute;left:-1vw;top:50%;transform:translateY(-50%);font:800 clamp(160px,30vw,460px)/.8 "Saira Condensed",sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(243,241,236,.09);white-space:nowrap;pointer-events:none;translate:calc(var(--p,0) * -60px) 0}
+.since .in{position:relative;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+.since h2{font-size:clamp(56px,6.6vw,104px)}
+.since p{color:#c9d0da;font-size:17px;max-width:470px;margin-top:26px}
+.since .ph{position:relative}
+.since .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.yr{position:absolute;right:-26px;bottom:-26px;width:124px;height:124px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;font:800 34px "Saira Condensed",sans-serif;transform:rotate(-10deg)}
+
+/* trade */
+.trade{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:140px var(--gx) clamp(60px,9vh,110px) calc(var(--gx) + 12px)}
+.trade>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.trade::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,11,18,.92) 10%,rgba(6,11,18,.25) 70%)}
+.trade .in{width:100%;max-width:1320px;margin:0 auto}
+.trade h2{font-size:clamp(64px,10vw,170px);line-height:.84}
+.trade .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.trade .row p{color:#dfe4ea;max-width:420px;margin-right:24px}
+
+/* footer (Wayout boxes) */
+footer{background:#000;padding:70px var(--gx) 30px calc(var(--gx) + 12px)}
+footer .in{max-width:1320px;margin:0 auto}
+.fnav{display:flex;justify-content:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid var(--line);font-weight:500}
+.fnav a:hover{color:var(--mint)}
+.fbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,5vw,80px);margin-top:56px}
+.fbox>div{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.fbox h4{margin:0 0 6px;font:500 12px Inter,sans-serif;color:#7f8a9b;letter-spacing:.02em}
+.fbox a{text-decoration:underline;text-underline-offset:3px}
+.fbox form{display:flex;margin-top:14px;max-width:420px;border:1px solid #2c3038;border-radius:999px;overflow:hidden}
+.fbox input{flex:1;background:none;border:0;color:var(--cream);padding:14px 18px;font:15px Inter,sans-serif}
+.fbox button{background:var(--mint);border:0;padding:0 20px;font:700 14px "Saira Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(56px,6vw,90px);color:#7f8a9b;font-size:13px}
+.fbot .mark{display:flex;align-items:center;gap:9px;opacity:.28}.fbot .mark img:first-child{width:26px;filter:brightness(0) invert(1)}.fbot .mark img:last-child{width:84px}
+.cahow{display:flex;align-items:center;gap:12px;opacity:.75;transition:opacity .3s}.cahow:hover{opacity:1}.cahow img{height:20px;width:auto}
+
+
+/* spin-to-win popup */
+.win{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(0,10,22,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.win.open{opacity:1;pointer-events:auto}
+.win-card{position:relative;width:min(540px,100%);background:var(--mint);color:var(--ink);padding:clamp(28px,4vw,44px);transform:translateY(18px) scale(.98);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.win-card::before{content:"";position:absolute;inset:-16px;border:1.5px solid rgba(243,241,236,.6);pointer-events:none}
+.win.open .win-card{transform:none}
+.win-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--ink);color:var(--cream);font-size:22px;line-height:1;cursor:pointer}
+.win h3{font-size:clamp(34px,4vw,52px);line-height:.92;margin:0 40px 14px 0}
+.win p{font-size:16px;margin:0 0 22px;color:#0d2a2a}
+.win form{display:grid;gap:10px}
+.win input[type=text],.win input[type=email]{width:100%;font:15px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.55);border:0;border-radius:999px;padding:14px 20px}
+.win input:focus{outline:2px solid var(--ink)}
+.win label.chk{display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.win label.chk input{accent-color:var(--ink);width:16px;height:16px}
+.win .pill{justify-self:start;margin-top:4px}
+.win small{display:block;font-size:12px;margin-top:14px;color:#1d4442}
+.win .done{display:none}.win.ok .done{display:block}.win.ok .ask{display:none}
+
+/* motion */
+.mo{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.mo.vis{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .rail{display:none}
+ .hero-in{flex-direction:column;align-items:flex-start;padding-left:var(--gx)}
+ .badge{position:absolute;right:calc(var(--gx) - 10px);top:96px;width:150px}
+ .range,.since,.trade,footer{padding-left:var(--gx)}
+ .range .in,.since .in{grid-template-columns:1fr}
+ .st-in{padding-left:var(--gx)}.tiles{grid-template-columns:1fr 1fr;row-gap:36px}.t4{grid-column:1/-1}.ticker{bottom:auto;top:52%}
+ .split{grid-template-columns:1fr;min-height:0}.split .sp-img{order:1!important;min-height:0;aspect-ratio:4/3.4}.split .sp-txt{order:2!important;padding:56px var(--gx) 72px!important}
+ .fbox{grid-template-columns:1fr;row-gap:44px}
+ .hd-r .pill{display:none}
+ .brand img:first-child{width:38px;height:38px}.brand img:last-child{width:110px}
+ .since .ph{max-width:420px}.yr{right:12px;width:100px;height:100px;font-size:28px}
+}
+@media(max-width:560px){
+ .hero h1 span{color:var(--mint);-webkit-text-stroke:0}
+ .icons{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .order{width:64px;height:64px;font-size:11px;bottom:20px}
+ .track img,.track .wm{width:140px;height:70px;margin:0 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mo{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <svg id="mark" viewBox="-20 -20 1040 1040" role="img" aria-label="BL mark filling with liquid">
+        <defs><clipPath id="mk"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H1000V1000H0Z M57 57V943H943V57Z"/><path transform="translate(-422.87 -22.31) scale(2.07265)" d="M300.85 365.69C300.68 365.52 301.08 364.67 301.73 363.81C303.83 361.07 305.90 356.65 306.73 353.15C307.47 350.06 307.53 340.67 307.39 250.75C307.24 157.40 307.18 151.63 306.35 149.56C305.22 146.78 303.24 143.20 301.70 141.16C301.04 140.28 300.50 139.44 300.50 139.28C300.50 139.13 322.06 139.00 348.41 139.00C397.08 139.00 402.30 139.17 409.00 140.96C409.96 141.22 411.31 141.58 412.00 141.76C412.69 141.94 413.70 142.27 414.25 142.49C414.80 142.72 416.04 143.19 417.00 143.54C419.36 144.41 425.00 147.89 427.14 149.80C432.23 154.37 435.47 159.93 437.58 167.75C438.54 171.32 438.54 208.75 437.58 213.75C434.87 227.85 426.96 237.77 415.25 241.75C411.74 242.94 407.62 244.00 406.51 244.00C405.98 244.00 405.44 244.20 405.29 244.44C405.14 244.68 406.87 245.15 409.13 245.48C418.01 246.79 423.30 249.16 429.03 254.41C433.38 258.40 439.00 267.02 439.00 269.72C439.00 270.11 439.20 270.56 439.44 270.72C439.93 271.02 440.13 272.07 441.22 280.25C442.75 291.69 442.02 326.00 440.06 335.06C438.18 343.73 433.58 351.03 426.60 356.43C424.37 358.15 417.20 361.68 415.00 362.14C414.31 362.28 412.51 362.73 411.00 363.13C407.74 363.99 402.96 364.78 396.72 365.49C391.82 366.04 301.40 366.23 300.85 365.69ZM381.75 343.49C389.25 341.58 391.30 340.18 393.76 335.25C396.65 329.44 396.98 326.14 396.99 302.75C397.00 279.80 396.78 277.62 393.89 271.66C392.66 269.12 391.02 267.52 387.84 265.76C383.45 263.33 381.23 263.05 366.18 262.98L352.25 262.91 L352.12 302.83C352.05 324.79 352.10 343.03 352.23 343.38C352.53 344.16 378.69 344.26 381.75 343.49ZM381.82 235.30C387.75 233.36 392.35 228.40 394.14 222.00C395.83 215.97 396.00 213.70 396.00 197.30C396.00 181.92 395.65 176.35 394.53 173.75C394.29 173.20 393.83 172.02 393.49 171.12C392.75 169.17 388.37 164.70 386.26 163.76C382.50 162.08 381.04 161.98 359.05 161.95C346.87 161.94 336.81 162.02 336.69 162.14C336.51 162.33 339.04 164.49 344.70 168.99C347.62 171.31 349.57 173.27 350.36 174.67C351.18 176.13 351.26 178.55 351.38 205.75C351.46 221.97 351.63 235.55 351.76 235.92C352.15 236.99 378.30 236.44 381.82 235.30Z"/><path transform="translate(235.03 -598.50) scale(2.07265)" d="M150.86 645.69C150.68 645.52 151.07 644.67 151.72 643.81C153.37 641.63 154.64 639.25 156.03 635.75L157.22 632.75 L157.56 536.50C157.76 478.79 157.71 438.55 157.44 436.00C156.84 430.52 154.83 425.32 151.72 421.19C151.07 420.33 150.68 419.48 150.85 419.31C151.24 418.93 208.50 418.89 208.50 419.27C208.50 419.42 207.71 420.71 206.74 422.14C205.77 423.58 204.26 426.55 203.37 428.75L201.75 432.75 L201.62 524.88C201.51 599.00 201.61 617.01 202.12 617.03C202.46 617.05 214.89 617.04 229.72 617.00C257.81 616.93 258.55 616.88 264.00 614.71C265.24 614.22 267.31 613.16 268.61 612.37C269.91 611.58 271.19 611.06 271.44 611.21C271.71 611.38 271.87 618.62 271.83 628.62L271.75 645.75 L211.46 645.88C178.30 645.95 151.03 645.86 150.86 645.69Z"/></clipPath></defs>
+        <g fill="#62BEAC" fill-opacity=".16"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H1000V1000H0Z M57 57V943H943V57Z"/><path transform="translate(-422.87 -22.31) scale(2.07265)" d="M300.85 365.69C300.68 365.52 301.08 364.67 301.73 363.81C303.83 361.07 305.90 356.65 306.73 353.15C307.47 350.06 307.53 340.67 307.39 250.75C307.24 157.40 307.18 151.63 306.35 149.56C305.22 146.78 303.24 143.20 301.70 141.16C301.04 140.28 300.50 139.44 300.50 139.28C300.50 139.13 322.06 139.00 348.41 139.00C397.08 139.00 402.30 139.17 409.00 140.96C409.96 141.22 411.31 141.58 412.00 141.76C412.69 141.94 413.70 142.27 414.25 142.49C414.80 142.72 416.04 143.19 417.00 143.54C419.36 144.41 425.00 147.89 427.14 149.80C432.23 154.37 435.47 159.93 437.58 167.75C438.54 171.32 438.54 208.75 437.58 213.75C434.87 227.85 426.96 237.77 415.25 241.75C411.74 242.94 407.62 244.00 406.51 244.00C405.98 244.00 405.44 244.20 405.29 244.44C405.14 244.68 406.87 245.15 409.13 245.48C418.01 246.79 423.30 249.16 429.03 254.41C433.38 258.40 439.00 267.02 439.00 269.72C439.00 270.11 439.20 270.56 439.44 270.72C439.93 271.02 440.13 272.07 441.22 280.25C442.75 291.69 442.02 326.00 440.06 335.06C438.18 343.73 433.58 351.03 426.60 356.43C424.37 358.15 417.20 361.68 415.00 362.14C414.31 362.28 412.51 362.73 411.00 363.13C407.74 363.99 402.96 364.78 396.72 365.49C391.82 366.04 301.40 366.23 300.85 365.69ZM381.75 343.49C389.25 341.58 391.30 340.18 393.76 335.25C396.65 329.44 396.98 326.14 396.99 302.75C397.00 279.80 396.78 277.62 393.89 271.66C392.66 269.12 391.02 267.52 387.84 265.76C383.45 263.33 381.23 263.05 366.18 262.98L352.25 262.91 L352.12 302.83C352.05 324.79 352.10 343.03 352.23 343.38C352.53 344.16 378.69 344.26 381.75 343.49ZM381.82 235.30C387.75 233.36 392.35 228.40 394.14 222.00C395.83 215.97 396.00 213.70 396.00 197.30C396.00 181.92 395.65 176.35 394.53 173.75C394.29 173.20 393.83 172.02 393.49 171.12C392.75 169.17 388.37 164.70 386.26 163.76C382.50 162.08 381.04 161.98 359.05 161.95C346.87 161.94 336.81 162.02 336.69 162.14C336.51 162.33 339.04 164.49 344.70 168.99C347.62 171.31 349.57 173.27 350.36 174.67C351.18 176.13 351.26 178.55 351.38 205.75C351.46 221.97 351.63 235.55 351.76 235.92C352.15 236.99 378.30 236.44 381.82 235.30Z"/><path transform="translate(235.03 -598.50) scale(2.07265)" d="M150.86 645.69C150.68 645.52 151.07 644.67 151.72 643.81C153.37 641.63 154.64 639.25 156.03 635.75L157.22 632.75 L157.56 536.50C157.76 478.79 157.71 438.55 157.44 436.00C156.84 430.52 154.83 425.32 151.72 421.19C151.07 420.33 150.68 419.48 150.85 419.31C151.24 418.93 208.50 418.89 208.50 419.27C208.50 419.42 207.71 420.71 206.74 422.14C205.77 423.58 204.26 426.55 203.37 428.75L201.75 432.75 L201.62 524.88C201.51 599.00 201.61 617.01 202.12 617.03C202.46 617.05 214.89 617.04 229.72 617.00C257.81 616.93 258.55 616.88 264.00 614.71C265.24 614.22 267.31 613.16 268.61 612.37C269.91 611.58 271.19 611.06 271.44 611.21C271.71 611.38 271.87 618.62 271.83 628.62L271.75 645.75 L211.46 645.88C178.30 645.95 151.03 645.86 150.86 645.69Z"/></g>
+        <g clip-path="url(#mk)">
+          <path id="back" d="" fill="#62BEAC" opacity=".45"/>
+          <path id="liqPath" d="" fill="#62BEAC"/>
+          <g id="bubbles" fill="#d9f3ee" opacity=".9"></g>
+        </g>
+      </svg>
+    <img id="spWord" src="logo/bl-wordmark-white.svg" alt="">
+  </div>
+  <button id="skip" type="button">Skip</button>
+</div>
+
+<header id="hdr">
+  <a class="brand" href="#top" aria-label="Burrows Lightbourn home"><img src="logo/bl-mark-mint.svg" alt=""><img src="logo/bl-wordmark-white.svg" alt="Burrows Lightbourn"></a>
+  <div class="hd-r">
+    <a class="pill line" href="#trade">Trade login</a>
+    <button id="menuBtn" class="round" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+  </div>
+</header>
+
+<nav id="mnav" aria-label="Main">
+  <a class="big" href="#range">Our brands</a>
+  <a class="big" href="#promo">Promotions</a>
+  <a class="big" href="#trade">Trade</a>
+  <a class="big" href="#story">Our story</a>
+  <a class="big" href="#contact">Contact</a>
+  <div class="meta"><span>2 Addendum Lane, Pitts Bay Road, Pembroke HM 07</span><span>441-295-0176</span></div>
+</nav>
+
+<div class="rail" aria-hidden="true">BURROWS LIGHTBOURN · BERMUDA</div>
+
+<main id="top">
+<section class="hero" aria-label="Burrows Lightbourn">
+  <div class="hv" id="hv">
+    <video class="on" src="vid/pour-loop.mp4" poster="vid/pour-poster.jpg" muted playsinline loop autoplay preload="auto" aria-label="Lager poured from a tap into a pint glass" style="object-position:65% 50%"></video>
+
+  </div>
+  <div class="hero-in">
+    <div>
+      <h1 class="mo">Cheers,<span>Bermuda.</span></h1>
+      <div class="sub mo" style="--d:.15s">
+        <p>Beer, spirits, wine and water from the world's best-loved brands, poured across the island since 1984.</p>
+        <a class="pill mint" href="#range">See our brands</a>
+      </div>
+    </div>
+    <div class="badge mo" style="--d:.3s">
+      <svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="circ" d="M75,75 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs><text><textPath href="#circ" textLength="412" lengthAdjust="spacing">Spin the box · Since 1984 · Burrows Lightbourn ·</textPath></text></svg>
+      <div class="box-stage" id="bl3d" title="Spin the box"><img src="logo/bl-mark-mint.svg" alt="The BL box mark. Spin it."></div>
+    </div>
+  </div>
+  <span class="scroll" aria-hidden="true"></span>
+</section>
+
+<section class="statement" id="story">
+  <div class="st-in">
+    <p class="lab mo">Who we are</p>
+    <p class="mega mo" style="--d:.08s">We bring <span class="chip"><img src="img/g-festival.jpg" alt=""></span> the world's favourite drinks <em>to Bermuda,</em> keep them <span class="chip"><img src="img/g-warehouse.jpg" alt=""></span> ice cold <em>and pour them into</em> every bar, <span class="chip"><img src="img/g-bartender.jpg" alt=""></span> hotel <em>and</em> shop <em>on the island.</em></p>
+    <div class="tiles">
+      <div class="tile t1 mo"><b data-to="1984" data-plain>1984</b><span>Founded on Pitts Bay Road</span></div>
+      <div class="tile t2 mo" style="--d:.1s"><b data-to="13">13</b><span>World-class brands</span></div>
+      <div class="tile t3 mo" style="--d:.2s"><b data-to="40" data-suffix="+">40+</b><span>Years keeping Bermuda's glasses full</span></div>
+      <a class="tile t4 mo" style="--d:.3s" href="#story"><span>Our story</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tk"><span>Beer</span><i></i><span>Spirits</span><i></i><span>Wine</span><i></i><span>Water</span><i></i><span>Cocktails</span><i></i><span>Ice</span><i></i><span>Beer</span><i></i><span>Spirits</span><i></i><span>Wine</span><i></i><span>Water</span><i></i><span>Cocktails</span><i></i><span>Ice</span><i></i></div></div>
+</section>
+
+<section class="split navy" id="beer">
+  <div class="sp-txt">
+    <p class="cap mo">Beer and cider</p>
+    <h2 class="two mo" style="--d:.06s">Cold<span>one?</span></h2>
+    <p class="mo" style="--d:.12s">Island favourites, kept cold from our warehouse to your taps and coolers, with kegs, cans and bottles on every truck.</p>
+    <div class="blogos four mo" style="--d:.18s"><img src="brands/heineken.png" alt="Heineken"><img src="brands/carlsberg.png" alt="Carlsberg"><img src="brands/moretti.png" alt="Birra Moretti"><img src="brands/amstel.png" alt="Amstel"></div>
+    <a class="pill mint mo" style="--d:.24s" href="#range">The beers</a>
+  </div>
+  <div class="sp-img"><img src="img/g-festival.jpg" alt="Friends celebrating with beers at a harbourside party"></div>
+</section>
+
+<section class="split cream flip" id="promo">
+  <div class="sp-txt">
+    <p class="cap mo">On now &middot; 18+ only</p>
+    <h2 class="two on-light mo" style="--d:.06s">Elephant<span>Christmas</span></h2>
+    <p class="mo" style="--d:.12s">Buy a six-pack or more of Carlsberg Elephant, upload your receipt and you're in the draw for Arnold's Stores vouchers.</p>
+    <div class="draws mo" style="--d:.18s"><div><b>Dec 7</b><span>$250 voucher</span></div><div><b>Dec 14</b><span>$250 voucher</span></div><div><b>Dec 21</b><span>$500 voucher</span></div></div>
+    <a class="pill dark mo" style="--d:.24s" href="#promo">Enter the draw</a>
+  </div>
+  <div class="sp-img"><img src="img/g-cheers.jpg" alt="Friends toasting with bottles at sunset"></div>
+</section>
+
+<section class="split ink" id="wine">
+  <div class="sp-txt">
+    <p class="cap mo">Wine and spirits</p>
+    <h2 class="two mo" style="--d:.06s">Wine<span>o'clock?</span></h2>
+    <p class="mo" style="--d:.12s">Everyday pours to cellar picks, plus the rum, vodka, whisky, gin and tequila behind every great Bermuda bar.</p>
+    <div class="blogos mo" style="--d:.18s"><img src="brands/treasury.png" alt="Treasury Wine Estates"><span class="wm">E&amp;J Gallo</span><img src="brands/bacardi.png" alt="Bacardi"><img src="brands/greygoose.png" alt="Grey Goose"><img src="brands/johnniewalker.png" alt="Johnnie Walker"><img src="brands/casamigos.png" alt="Casamigos"></div>
+    <a class="pill mint mo" style="--d:.24s" href="#range">Wine and spirits</a>
+  </div>
+  <div class="sp-img"><img src="img/g-wine.jpg" alt="Red wine poured at a sunset dinner on a Bermuda terrace" style="object-position:72% 40%"></div>
+</section>
+
+<section class="range" id="range">
+  <div class="in">
+    <div>
+      <h2 class="two on-light mo">The full<span>range</span></h2>
+      <p class="mo" style="--d:.1s">Much more than beer. One order covers everything your bar, hotel or shop pours, delivered island-wide.</p>
+      <a class="pill dark mo" style="--d:.2s" href="#trade">Open a trade account</a>
+    </div>
+    <div class="icons">
+      <a class="mo" href="#beer"><svg viewBox="0 0 64 64"><path d="M16 14h26v38a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z"/><path d="M42 22h6a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-6"/><path d="M16 14c0-4 4-6 7-5 2-4 9-4 11 0 3-1 8 1 8 5"/><path d="M24 26v22M34 26v22"/></svg>Beer</a>
+      <a class="mo" style="--d:.06s" href="#range"><svg viewBox="0 0 64 64"><path d="M27 6h10v10l4 8v32H23V24l4-8z"/><path d="M23 34h18v12H23z"/></svg>Spirits</a>
+      <a class="mo" style="--d:.12s" href="#wine"><svg viewBox="0 0 64 64"><path d="M20 8h24l-1 14a11 11 0 0 1-22 0z"/><path d="M32 33v19M23 56h18"/><path d="M21 18h22"/></svg>Wine</a>
+      <a class="mo" style="--d:.18s" href="#range"><svg viewBox="0 0 64 64"><path d="M27 6h10v6l5 6v36a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V18l5-6z"/><path d="M32 30c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/></svg>Water</a>
+      <a class="mo" style="--d:.24s" href="#range"><svg viewBox="0 0 64 64"><path d="M14 14h36l-6 42H20z"/><path d="M16 28h32"/><path d="M38 8l-6 20"/><circle cx="26" cy="40" r="2"/><circle cx="36" cy="46" r="2"/></svg>Cocktails</a>
+      <a class="mo" style="--d:.3s" href="#range"><svg viewBox="0 0 64 64"><path d="M22 56h20l4-36H18z"/><path d="M18 20c0-6 6-12 14-12s14 6 14 12"/><path d="M26 30v18M38 30v18"/></svg>Ice and more</a>
+    </div>
+  </div>
+</section>
+
+<section class="logos" id="brands">
+  <div class="ttl"><h2 class="two mo">Brands we<span>pour</span></h2></div>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="trade" id="trade">
+  <img src="img/g-bartender.jpg" alt="A bartender pouring a draft beer at a harbourside bar" style="object-position:30% 40%">
+  <div class="in">
+    <h2 class="two mo">Pour with<span>us.</span></h2>
+    <div class="row mo" style="--d:.12s">
+      <p>For bars, hotels, restaurants and shops: the full range online, your own sales rep and island-wide delivery. Brand owners, we'd love to hear from you too.</p>
+      <a class="pill mint" href="#contact">Open a trade account</a>
+      <a class="pill line" href="#contact">Partner with us</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="in">
+    <nav class="fnav" aria-label="Footer"><a href="#range">Brands</a><a href="#promo">Promotions</a><a href="#trade">Trade</a><a href="#story">Our story</a><a href="#contact">Careers</a><a href="#contact">Contact</a></nav>
+    <div class="fbox">
+      <div><h4>Stay in the loop</h4><p>New brands, trade offers and promotions, once a month.</p><form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks'"><input type="email" placeholder="Email address" aria-label="Email address" required><button type="submit">Sign up</button></form></div>
+      <div><h4>Head office and warehouse</h4><p>2 Addendum Lane<br>Pitts Bay Road, Pembroke HM 07<br>Bermuda</p><p><a href="tel:+14412950176">441-295-0176</a></p></div>
+      <div><h4>Follow</h4><a href="https://www.instagram.com/bllbermuda/">Instagram</a><a href="https://www.facebook.com/BurrowsLightbourn">Facebook</a><a href="#contact">LinkedIn</a></div>
+    </div>
+    <div class="fbot">
+      <a class="mark" href="#top" aria-label="Back to top"><img src="logo/bl-mark-mint.svg" alt=""><img src="logo/bl-wordmark-white.svg" alt=""></a>
+      <span>&copy; 2026 Burrows Lightbourn Ltd. Please enjoy responsibly. 18+ to buy alcohol in Bermuda. People and scenes are AI-generated placeholders.</span>
+      <a class="cahow" href="https://cahowstudio.com" target="_blank" rel="noopener"><span>Concept, design and build by</span><img src="logo/cahow-studio-white.svg" alt="Cahow Studio"></a>
+    </div>
+  </div>
+</footer>
+
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winT" aria-hidden="true">
+  <div class="win-card">
+    <button class="win-x" id="winX" aria-label="Close">&times;</button>
+    <div class="ask">
+      <h3 id="winT">You've won a free entry!</h3>
+      <p>Nice spin. Sign up and we'll add a bonus entry for you to this year's Carlsberg Elephant Christmas draw for Arnold's vouchers.</p>
+      <form id="winF">
+        <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+        <input type="email" name="email" placeholder="Email address" autocomplete="email" required>
+        <label class="chk"><input type="checkbox" required> I'm 18 or older and live in Bermuda</label>
+        <button class="pill dark" type="submit">Sign up and redeem</button>
+      </form>
+      <small>One bonus entry per person. Runs until December 18, 2026.</small>
+    </div>
+    <div class="done">
+      <h3>You're in the draw.</h3>
+      <p>Your free entry is in. We'll email you if you win, and you can add more entries with an Elephant receipt.</p>
+      <a class="pill dark" href="#promo" id="winGo">See the promotion</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* hero loop: video plays through once, stills get the same time and a slow zoom */
+const hv=[...document.querySelectorAll('#hv>*')];let cur=0,timer=0,D=5000,heroStarted=false;
+function show(i){hv[cur].classList.remove('on');cur=i;const el=hv[cur];el.classList.add('on');clearTimeout(timer);
+ if(el.tagName==='VIDEO'){el.currentTime=0;el.play().catch(()=>{if(!reduce)timer=setTimeout(next,D)})}else if(!reduce&&hv.length>1)timer=setTimeout(next,D)}
+function next(){show((cur+1)%hv.length)}
+hv.forEach(el=>{if(el.tagName==='VIDEO'){el.addEventListener('loadedmetadata',()=>{if(el.duration&&isFinite(el.duration))D=Math.round(el.duration*1000)});el.addEventListener('ended',()=>{if(hv[cur]===el)hv.length>1?next():(el.currentTime=0,el.play())})}});
+function startHero(){if(heroStarted)return;heroStarted=true;show(0)}
+if(reduce)startHero();
+
+/* splash: every load (pitch). BL box fills, slides left to reveal the wordmark, then flies into the header */
+const sp=document.getElementById('splash'),spIn=sp.querySelector('.sp-in');
+const lp=document.getElementById('liqPath'),bk=document.getElementById('back'),bub=document.getElementById('bubbles'),word=document.getElementById('spWord'),mk=document.getElementById('mark');
+let raf=0,bubs=[],t0=0,stage=0,ended=false;const dur=3600;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const wave=(lv,a,ph,f)=>{let d=`M-20 1040 L-20 ${lv}`;for(let x=-20;x<=1040;x+=20)d+=` L${x} ${(lv+Math.sin(x/1000*Math.PI*2*f+ph)*a).toFixed(1)}`;return d+' L1040 1040 Z'};
+function endSplash(){if(ended)return;ended=true;cancelAnimationFrame(raf);sp.classList.add('done');document.body.classList.remove('splashing');startHero()}
+function centreMark(){spIn.classList.remove('slide','fly');spIn.style.transform='';const w=spIn.getBoundingClientRect().width,m=mk.getBoundingClientRect().width,S=innerWidth<1000?Math.max(1,Math.min(innerWidth*.5,240)/m):1;spIn.style.transformOrigin=`${m/2}px 50%`;spIn.style.transform=`translateX(${(w-m)/2}px) scale(${S})`}
+function reveal(){spIn.classList.add('slide');spIn.style.transform='translateX(0) scale(1)';word.classList.add('on')}
+function fly(){const hb=document.querySelector('header .brand');if(!hb){endSplash();return}
+ spIn.classList.remove('slide');spIn.style.transform='none';const r=spIn.getBoundingClientRect(),t=hb.getBoundingClientRect(),k=t.width/r.width;
+ spIn.style.transformOrigin='0 0';void spIn.offsetWidth;spIn.classList.add('fly');
+ spIn.style.transform=`translate(${t.left-r.left}px,${t.top+(t.height-r.height*k)/2-r.top}px) scale(${k})`;
+ sp.classList.add('fly');startHero();setTimeout(endSplash,1100)}
+function frame(now){const el=now-t0,e=Math.min(1,el/dur),k=ease(e),lv=1020-1090*k,st=Math.min(1,Math.max(0,(el-dur)/700)),a=(34*(1-k)+10)*(1-st),ph=now/260;
+ lp.setAttribute('d',wave(lv,a,ph,1.4));bk.setAttribute('d',wave(lv-16,a*1.2,-ph*.8+1.7,1.1));
+ if(e<1&&Math.random()<.6)bubs.push({x:60+Math.random()*880,y:1000,r:5+Math.random()*9,v:2+Math.random()*3.5});
+ bubs=bubs.filter(b=>(b.y-=b.v)>lv+12);bub.innerHTML=bubs.map(b=>`<circle cx="${b.x.toFixed(0)}" cy="${b.y.toFixed(0)}" r="${b.r.toFixed(1)}"/>`).join('');
+ if(stage===0&&el>dur+250){stage=1;reveal()}
+ if(stage===1&&el>dur+1850){stage=2;fly()}
+ if(!ended)raf=requestAnimationFrame(frame)}
+function skip(){if(ended)return;if(stage<2){stage=2;lp.setAttribute('d',wave(-80,0,0,1));bk.setAttribute('d',wave(-96,0,0,1));bub.innerHTML='';word.classList.add('on');spIn.classList.remove('slide');spIn.style.transform='none';fly()}}
+document.getElementById('skip').addEventListener('click',e=>{e.stopPropagation();skip()});sp.addEventListener('click',skip);
+if(reduce){sp.classList.add('done')}else{document.body.classList.add('splashing');(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{centreMark();t0=performance.now();raf=requestAnimationFrame(frame)})}
+
+
+/* header */
+const hdr=document.getElementById('hdr');const onS=()=>hdr.classList.toggle('scrolled',scrollY>10);addEventListener('scroll',onS,{passive:true});onS();
+/* menu */
+const mb=document.getElementById('menuBtn');function menu(o){document.body.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''}
+mb.addEventListener('click',()=>menu(!document.body.classList.contains('menu-open')));
+document.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',()=>menu(false)));addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+/* logos */
+const L=[["bacardi","Bacardi"],["greygoose","Grey Goose"],["johnniewalker","Johnnie Walker"],["tanqueray","Tanqueray"],["casamigos","Casamigos"],["baileys","Baileys"],["heineken","Heineken"],["carlsberg","Carlsberg"],["moretti","Birra Moretti"],["amstel","Amstel"],["","E&J Gallo"],["treasury","Treasury Wine Estates"],["icelandic","Icelandic Glacial"]];
+const one=L.map(([f,n])=>f?`<img src="brands/${f}.png" alt="${n}">`:`<span class="wm">${n.replace('&','&amp;')}</span>`).join('');
+document.getElementById('track').innerHTML=one+one.replace(/alt="[^"]*"/g,'alt="" aria-hidden="true"');
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.mo').forEach(el=>reduce?el.classList.add('vis'):io.observe(el));
+/* count up */
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);const el=en.target,to=+el.dataset.to,from=el.hasAttribute('data-plain')?to-60:0,suf=el.dataset.suffix||'',t0=performance.now();
+ const tick=n=>{const k=Math.min(1,(n-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=Math.round(from+(to-from)*e)+suf;if(k<1)requestAnimationFrame(tick)};if(!reduce)requestAnimationFrame(tick)}),{threshold:.5});
+document.querySelectorAll('[data-to]').forEach(el=>cio.observe(el));
+/* parallax progress */
+const par=[...document.querySelectorAll('.split')];
+function pf(){const vh=innerHeight;par.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));s.style.setProperty('--p',p.toFixed(3));s.querySelectorAll('.sp-img').forEach(x=>x.style.setProperty('--p',p.toFixed(3)))})}
+if(!reduce){addEventListener('scroll',()=>requestAnimationFrame(pf),{passive:true});pf()}
+
+/* spin the box to win */
+const win=document.getElementById('win');
+let won=false;function openWin(){if(won)return;won=true;win.classList.add('open');win.setAttribute('aria-hidden','false');setTimeout(()=>win.querySelector('input').focus(),350)}
+function closeWin(){win.classList.remove('open');win.setAttribute('aria-hidden','true')}
+document.addEventListener('bl:spun',()=>setTimeout(openWin,500));
+document.getElementById('winX').addEventListener('click',closeWin);
+document.getElementById('winGo').addEventListener('click',closeWin);
+win.addEventListener('click',e=>{if(e.target===win)closeWin()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeWin()});
+document.getElementById('winF').addEventListener('submit',e=>{e.preventDefault();win.classList.add('ok')});
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/SVGLoader.js"></script>
+<script>
+{
+const host=document.getElementById('bl3d');
+const MARK="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 1000\"><path id=\"frame\" d=\"M0 0H1000V1000H0Z M57 57V943H943V57Z\"/><path id=\"B\" transform=\"translate(-422.87 -22.31) scale(2.07265)\" d=\"M300.85 365.69C300.68 365.52 301.08 364.67 301.73 363.81C303.83 361.07 305.90 356.65 306.73 353.15C307.47 350.06 307.53 340.67 307.39 250.75C307.24 157.40 307.18 151.63 306.35 149.56C305.22 146.78 303.24 143.20 301.70 141.16C301.04 140.28 300.50 139.44 300.50 139.28C300.50 139.13 322.06 139.00 348.41 139.00C397.08 139.00 402.30 139.17 409.00 140.96C409.96 141.22 411.31 141.58 412.00 141.76C412.69 141.94 413.70 142.27 414.25 142.49C414.80 142.72 416.04 143.19 417.00 143.54C419.36 144.41 425.00 147.89 427.14 149.80C432.23 154.37 435.47 159.93 437.58 167.75C438.54 171.32 438.54 208.75 437.58 213.75C434.87 227.85 426.96 237.77 415.25 241.75C411.74 242.94 407.62 244.00 406.51 244.00C405.98 244.00 405.44 244.20 405.29 244.44C405.14 244.68 406.87 245.15 409.13 245.48C418.01 246.79 423.30 249.16 429.03 254.41C433.38 258.40 439.00 267.02 439.00 269.72C439.00 270.11 439.20 270.56 439.44 270.72C439.93 271.02 440.13 272.07 441.22 280.25C442.75 291.69 442.02 326.00 440.06 335.06C438.18 343.73 433.58 351.03 426.60 356.43C424.37 358.15 417.20 361.68 415.00 362.14C414.31 362.28 412.51 362.73 411.00 363.13C407.74 363.99 402.96 364.78 396.72 365.49C391.82 366.04 301.40 366.23 300.85 365.69ZM381.75 343.49C389.25 341.58 391.30 340.18 393.76 335.25C396.65 329.44 396.98 326.14 396.99 302.75C397.00 279.80 396.78 277.62 393.89 271.66C392.66 269.12 391.02 267.52 387.84 265.76C383.45 263.33 381.23 263.05 366.18 262.98L352.25 262.91 L352.12 302.83C352.05 324.79 352.10 343.03 352.23 343.38C352.53 344.16 378.69 344.26 381.75 343.49ZM381.82 235.30C387.75 233.36 392.35 228.40 394.14 222.00C395.83 215.97 396.00 213.70 396.00 197.30C396.00 181.92 395.65 176.35 394.53 173.75C394.29 173.20 393.83 172.02 393.49 171.12C392.75 169.17 388.37 164.70 386.26 163.76C382.50 162.08 381.04 161.98 359.05 161.95C346.87 161.94 336.81 162.02 336.69 162.14C336.51 162.33 339.04 164.49 344.70 168.99C347.62 171.31 349.57 173.27 350.36 174.67C351.18 176.13 351.26 178.55 351.38 205.75C351.46 221.97 351.63 235.55 351.76 235.92C352.15 236.99 378.30 236.44 381.82 235.30Z\"/><path id=\"L\" transform=\"translate(235.03 -598.50) scale(2.07265)\" d=\"M150.86 645.69C150.68 645.52 151.07 644.67 151.72 643.81C153.37 641.63 154.64 639.25 156.03 635.75L157.22 632.75 L157.56 536.50C157.76 478.79 157.71 438.55 157.44 436.00C156.84 430.52 154.83 425.32 151.72 421.19C151.07 420.33 150.68 419.48 150.85 419.31C151.24 418.93 208.50 418.89 208.50 419.27C208.50 419.42 207.71 420.71 206.74 422.14C205.77 423.58 204.26 426.55 203.37 428.75L201.75 432.75 L201.62 524.88C201.51 599.00 201.61 617.01 202.12 617.03C202.46 617.05 214.89 617.04 229.72 617.00C257.81 616.93 258.55 616.88 264.00 614.71C265.24 614.22 267.31 613.16 268.61 612.37C269.91 611.58 271.19 611.06 271.44 611.21C271.71 611.38 271.87 618.62 271.83 628.62L271.75 645.75 L211.46 645.88C178.30 645.95 151.03 645.86 150.86 645.69Z\"/></svg>";
+function webgl(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return false}}
+if(host&&window.THREE&&THREE.SVGLoader&&webgl()){try{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.outputEncoding=THREE.sRGBEncoding;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.95;
+  host.appendChild(r.domElement);
+  const sc=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(28,1,10,20000);cam.position.set(0,0,2600);
+
+  // soft studio environment so the edges catch light
+  const pm=new THREE.PMREMGenerator(r);
+  const envScene=new THREE.Scene();
+  const envGeo=new THREE.SphereGeometry(5000,32,16);
+  const envMat=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{},vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float t=v.y*.5+.5;vec3 c=mix(vec3(.0,.05,.12),vec3(.75,.95,.92),pow(t,3.));c+=vec3(1.)*smoothstep(.92,1.,dot(v,normalize(vec3(-.5,.6,.6))))*2.;gl_FragColor=vec4(c,1.);}'});
+  envScene.add(new THREE.Mesh(envGeo,envMat));
+  sc.environment=pm.fromScene(envScene,0.02).texture;
+
+  const face=new THREE.MeshPhysicalMaterial({color:0x62BEAC,metalness:.25,roughness:.3,clearcoat:.5,clearcoatRoughness:.2,envMapIntensity:.45,side:THREE.DoubleSide});
+  const wall=new THREE.MeshPhysicalMaterial({color:0x1d6b5e,metalness:.4,roughness:.35,envMapIntensity:.5,side:THREE.DoubleSide});
+
+  const data=new THREE.SVGLoader().parse(MARK);
+  const inner=new THREE.Group();
+  data.paths.forEach(p=>{
+    const id=p.userData&&p.userData.node?p.userData.node.id:'';
+    const depth=id==='frame'?80:150, z=id==='frame'?-40:-75;
+    THREE.SVGLoader.createShapes(p).forEach(sh=>{
+      const geo=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:false,curveSegments:12});
+      const m=new THREE.Mesh(geo,[face,wall]);m.position.z=z;inner.add(m);
+    });
+  });
+  inner.scale.set(1,-1,1);inner.position.set(-500,500,0);
+  const g=new THREE.Group();g.add(inner);sc.add(g);
+
+  sc.add(new THREE.AmbientLight(0xffffff,.25));
+  const key=new THREE.DirectionalLight(0xffffff,.8);key.position.set(-900,1200,1600);sc.add(key);
+  const rim=new THREE.DirectionalLight(0x9fe8db,1.2);rim.position.set(1400,-600,-900);sc.add(rim);
+  const glint=new THREE.PointLight(0xffffff,.9,6000);glint.position.set(0,0,1400);sc.add(glint);
+
+  host.classList.add('live');
+  let tx=-.35,ty=.18,rx=0,ry=0,drag=null,spin=0,vel=0,travel=0,fired=false,inView=true,last=performance.now();
+  function turn(d){spin+=d;travel+=Math.abs(d);if(!fired&&travel>=Math.PI*1.8){fired=true;document.dispatchEvent(new CustomEvent('bl:spun'))}}
+  function size(){const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  new ResizeObserver(size).observe(host);size();
+  host.addEventListener('pointermove',e=>{const b=host.getBoundingClientRect(),nx=(e.clientX-b.left)/b.width-.5,ny=(e.clientY-b.top)/b.height-.5;
+    glint.position.set(nx*2400,-ny*2400,1400);
+    if(drag){const d=(e.clientX-drag.x)*.014,now=performance.now();turn(d);vel=d/Math.max(8,now-drag.t)*16;drag.t=now;ty=Math.max(-.6,Math.min(.6,ty+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY,t:drag.t}}
+    else{tx=nx*.9;ty=ny*.6}});
+  host.addEventListener('pointerdown',e=>{vel=0;drag={x:e.clientX,y:e.clientY,t:performance.now()};host.setPointerCapture(e.pointerId)});
+  const up=()=>{if(drag&&performance.now()-drag.t>90)vel=0;drag=null};host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);
+  host.addEventListener('pointerleave',()=>{if(!drag){tx=-.35;ty=.18}});
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:0}).observe(host);
+  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!drag&&Math.abs(vel)>.0005){turn(vel*dt*60);vel*=Math.pow(.955,dt*60)}
+    if(inView){const idle=reduce?0:Math.sin(now/2600)*.12;
+      ry+=((tx+spin+idle)-ry)*Math.min(1,dt*(drag||Math.abs(vel)>.002?12:4));rx+=(ty-rx)*Math.min(1,dt*4);
+      g.rotation.set(rx,ry,0);r.render(sc,cam)}
+    requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+}catch(err){host.classList.remove('live');console.warn('3D mark fallback',err)}}
+if(host&&!host.classList.contains('live'))host.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('bl:spun')));
+}
+
+</script>
+</body>
+</html>
